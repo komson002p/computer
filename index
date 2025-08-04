@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>การนำเสนอ: ส่วนประกอบคอมพิวเตอร์และระบบป้องกัน</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8; /* Light blue-gray background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .presentation-container {
+            background-color: #ffffff;
+            border-radius: 1.5rem; /* Rounded corners */
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            padding: 2.5rem; /* Increased padding */
+            width: 100%;
+            max-width: 700px; /* Adjusted max width for icon-focused layout */
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem; /* Space between elements */
+        }
+        .slide {
+            display: none; /* Hidden by default */
+            animation: fadeIn 0.5s ease-in-out;
+            text-align: center; /* Center content within slide */
+        }
+        .slide.active {
+            display: block; /* Show active slide */
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .slide-content {
+            display: flex;
+            flex-direction: column; /* Always column for icon above text */
+            align-items: center;
+            gap: 1rem; /* Space between icon and text */
+        }
+        .slide-icon {
+            font-size: 4rem; /* Larger icons */
+            margin-bottom: 1rem;
+            color: #3b82f6; /* Blue color for icons */
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem; /* Space between buttons */
+            margin-top: 1.5rem; /* Space above buttons */
+        }
+        .nav-button {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem; /* Rounded corners for buttons */
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            flex-grow: 1; /* Allow buttons to grow */
+            text-align: center;
+        }
+        .nav-button:hover {
+            transform: translateY(-2px);
+        }
+        .nav-button:disabled {
+            background-color: #cbd5e1; /* Gray for disabled */
+            color: #64748b;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .prev-button {
+            background-color: #e2e8f0; /* Light gray */
+            color: #334155; /* Darker text */
+        }
+        .prev-button:hover:not(:disabled) {
+            background-color: #d1d5db;
+        }
+        .next-button {
+            background-color: #3b82f6; /* Blue */
+            color: #ffffff;
+        }
+        .next-button:hover:not(:disabled) {
+            background-color: #2563eb;
+        }
+        h1 {
+            font-size: 2.5rem; /* Larger title */
+            font-weight: 700;
+            color: #1e293b; /* Dark blue-gray */
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        h2 {
+            font-size: 1.75rem; /* Larger slide titles */
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+        ul {
+            list-style: disc;
+            padding-left: 1.5rem;
+            margin-bottom: 1rem;
+            text-align: left; /* Align list items to left */
+            width: 100%; /* Ensure list takes full width */
+        }
+        li {
+            margin-bottom: 0.5rem;
+            color: #334155;
+            line-height: 1.6;
+        }
+        strong {
+            color: #0f172a; /* Even darker for strong text */
+        }
+        /* Responsive adjustments */
+        @media (max-width: 767px) {
+            .presentation-container {
+                padding: 1.5rem;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            h2 {
+                font-size: 1.5rem;
+            }
+            .slide-icon {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <h1 class="text-4xl font-bold text-center text-gray-800">การนำเสนอ: ส่วนประกอบคอมพิวเตอร์และระบบป้องกัน</h1>
+
+        <!-- Slide 1: Introduction -->
+        <div id="slide-1" class="slide active">
+            <h2 class="text-3xl font-semibold text-gray-700 mb-4">สไลด์ที่ 1: แนะนำภาพรวม</h2>
+            <div class="slide-content">
+                <span class="slide-icon">💻</span>
+                <div class="slide-text">
+                    <ul class="list-disc pl-6 text-lg text-gray-600">
+                        <li><strong>ซอฟต์แวร์ (Software):</strong> ชุดคำสั่งที่สั่งให้คอมพิวเตอร์ทำงาน (โปรแกรม)</li>
+                        <li><strong>ฮาร์ดแวร์ (Hardware):</strong> อุปกรณ์ทางกายภาพที่จับต้องได้ของคอมพิวเตอร์</li>
+                        <li><strong>ไวรัส (Virus):</strong> โปรแกรมประสงค์ร้ายที่คุกคามการทำงานของเครื่อง</li>
+                        <li><strong>การวัดข้อมูล (Data Measurement):</strong> หน่วยวัดขนาดข้อมูล เช่น Bit, Byte, KB, MB, GB, TB</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Hardware Components -->
+        <div id="slide-2" class="slide">
+            <h2 class="text-3xl font-semibold text-gray-700 mb-4">สไลด์ที่ 2: ฮาร์ดแวร์ หัวใจหลักของเครื่อง</h2>
+            <div class="slide-content">
+                <span class="slide-icon">🧠💾</span>
+                <div class="slide-text">
+                    <ul class="list-disc pl-6 text-lg text-gray-600">
+                        <li><strong>CPU (Central Processing Unit):</strong> สมองของคอมพิวเตอร์ ทำหน้าที่ประมวลผลคำสั่งทั้งหมด</li>
+                        <li><strong>RAM (Random Access Memory):</strong> หน่วยความจำชั่วคราวสำหรับเก็บข้อมูลที่กำลังใช้งาน ทำให้การทำงานรวดเร็วขึ้น ข้อมูลจะหายไปเมื่อปิดเครื่อง</li>
+                        <li><strong>ROM (Read-Only Memory):</strong> หน่วยความจำถาวร ใช้เก็บข้อมูลสำคัญในการเริ่มต้นเครื่อง ข้อมูลไม่หายไปเมื่อปิดเครื่อง</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Software Types -->
+        <div id="slide-3" class="slide">
+            <h2 class="text-3xl font-semibold text-gray-700 mb-4">สไลด์ที่ 3: ซอฟต์แวร์ ชีวิตชีวาของคอมพิวเตอร์</h2>
+            <div class="slide-content">
+                <span class="slide-icon">⚙️📝</span>
+                <div class="slide-text">
+                    <ul class="list-disc pl-6 text-lg text-gray-600">
+                        <li><strong>ซอฟต์แวร์ระบบ (System Software):</strong> โปรแกรมพื้นฐานที่ควบคุมการทำงานของฮาร์ดแวร์ เช่น Windows, macOS</li>
+                        <li><strong>ซอฟต์แวร์ประยุกต์ (Application Software):</strong> โปรแกรมที่สร้างขึ้นเพื่อทำงานเฉพาะด้าน เช่น Microsoft Word, Google Chrome</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Threats and Protection -->
+        <div id="slide-4" class="slide">
+            <h2 class="text-3xl font-semibold text-gray-700 mb-4">สไลด์ที่ 4: ภัยคุกคามและการป้องกันระบบ</h2>
+            <div class="slide-content">
+                <span class="slide-icon">🦠🛡️🔢</span>
+                <div class="slide-text">
+                    <ul class="list-disc pl-6 text-lg text-gray-600">
+                        <li><strong>ไวรัสคอมพิวเตอร์:</strong> โปรแกรมร้ายที่แพร่กระจายและทำลายข้อมูล</li>
+                        <li><strong>วงจรไม่ให้ระบบล่ม (Watchdog Timer):</strong> กลไกป้องกันการหยุดทำงานของระบบโดยไม่ทราบสาเหตุ
+                            <ul class="list-circle pl-6 mt-2">
+                                <li><strong>หลักการทำงาน:</strong> มีการจับเวลา หากระบบหยุดทำงาน วงจรนี้จะทำการรีเซ็ตเครื่องเพื่อเริ่มการทำงานใหม่โดยอัตโนมัติ</li>
+                            </ul>
+                        </li>
+                        <li><strong>วงจรนับ (Counter):</strong> วงจรอิเล็กทรอนิกส์พื้นฐานที่ใช้สำหรับนับจำนวน</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="nav-buttons">
+            <button id="prevBtn" class="nav-button prev-button" disabled>ย้อนกลับ</button>
+            <button id="nextBtn" class="nav-button next-button">ถัดไป</button>
+        </div>
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        let currentSlide = 0;
+
+        // Function to show a specific slide
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                if (i === index) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+            updateButtons();
+        }
+
+        // Function to update the state of navigation buttons
+        function updateButtons() {
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === slides.length - 1;
+        }
+
+        // Event listener for the "Previous" button
+        prevBtn.addEventListener('click', () => {
+            if (currentSlide > 0) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        });
+
+        // Event listener for the "Next" button
+        nextBtn.addEventListener('click', () => {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                showSlide(currentSlide);
+            }
+        });
+
+        // Initialize the presentation on window load
+        window.onload = function() {
+            showSlide(currentSlide);
+        };
+    </script>
+</body>
+</html>
